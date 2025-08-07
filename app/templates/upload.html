@@ -1,0 +1,50 @@
+<!-- app/templates/upload.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Batch CSV</title>
+</head>
+<body>
+    <h2>Upload Batch CSV</h2>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color: green;">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Upload form -->
+    <form method="POST" enctype="multipart/form-data">
+        <label for="csv_file">Select CSV File:</label><br>
+        <input type="file" name="csv_file" required><br><br>
+        <input type="submit" value="Upload">
+    </form>
+    {% if uploaded_batches %}
+    <h3>Uploaded Batches</h3>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Batch No</th>
+            <th>Students</th>
+            <th>Supervisor</th>
+            <th>Email</th>
+        </tr>
+        {% for batch in uploaded_batches %}
+        <tr>
+            <td>{{ batch.batch_no }}</td>
+            <td>{{ batch.students }}</td>
+            <td>{{ batch.supervisor }}</td>
+            <td>{{ batch.email }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+
+</body>
+</html>
+

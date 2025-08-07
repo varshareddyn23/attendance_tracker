@@ -1,0 +1,30 @@
+<!-- app/templates/attdn_form.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance</title>
+</head>
+<body>
+    <h2>Attendance for {{ supervisor.name }}</h2>
+    <form method="POST">
+        {% for batch in batches %}
+            <fieldset>
+                <legend><strong>Batch:</strong> {{ batch.batch_no }}</legend>
+                <p><strong>Students:</strong> {{ batch.student_names }}</p>
+
+                <label>Status:</label><br>
+                <input type="radio" name="status_{{ batch.id }}" value="Present" required> Present
+                <input type="radio" name="status_{{ batch.id }}" value="Absent"> Absent<br><br>
+
+                <label>Comments:</label><br>
+                <textarea name="comment_{{ batch.id }}" rows="2" cols="40"></textarea>
+            </fieldset>
+            <br>
+        {% endfor %}
+        <input type="submit" value="Submit Attendance">
+    </form>
+</body>
+</html>
+
+

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h2>📊 Admin Attendance Dashboard</h2>
+    {% for item in data %}
+        <hr>
+        <h3>Batch {{ item.batch_no }}</h3>
+        <p><strong>Students:</strong> {{ item.students }}</p>
+        <p><strong>Supervisor:</strong> {{ item.supervisor }} ({{ item.email }})</p>
+        <h4>Attendance Records:</h4>
+        <ul>
+            {% for record in item.records %}
+                <li><strong>{{ record.week }}:</strong> {{ record.status }} – {{ record.comments or 'No comment' }}</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+</body>
+</html>

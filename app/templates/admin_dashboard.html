@@ -1,0 +1,45 @@
+<!-- admin_dashboard.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin | Attendance Records</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>📋 Weekly Attendance Records</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Week</th>
+                <th>Batch No</th>
+                <th>Student Names</th>
+                <th>Roll Numbers</th>
+                <th>Status</th>
+                <th>Comments</th>
+                <th>Supervisor</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r.week }}</td>
+                <td>{{ r.batch_no }}</td>
+                <td>{{ r.students }}</td>
+                <td>{{ r.rolls }}</td>
+                <td>{{ r.status }}</td>
+                <td>{{ r.comments or '' }}</td>
+                <td>{{ r.supervisor_name }}</td>
+                <td>{{ r.supervisor_email }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
