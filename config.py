@@ -19,6 +19,7 @@ MAIL_USE_TLS = True
 MAIL_USERNAME = os.getenv("MAIL_USERNAME")  # e.g. 'your@gmail.com'
 MAIL_PASSWORD = os.getenv("MAIL_PASSWORD")
 MAIL_DEFAULT_SENDER = MAIL_USERNAME
+MAIL_USE_SSL = False
 
 # ✅ Fix for APScheduler + Flask URL generation
 SERVER_NAME = "127.0.0.1:5000"   # 👈 This is the critical fix

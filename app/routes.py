@@ -14,10 +14,10 @@ views = Blueprint('views', __name__)
 
 # ----------------------- Proxy Email Generator -----------------------
 
-'''def generate_proxy_email(name):
+def generate_proxy_email(name):
     name = name.lower().strip()
     name = re.sub(r'[^a-z0-9]+', '.', name)
-    return f"{name}@email.com"'''
+    return "adikanishka06@gmail.com"
 
 # ----------------------- Upload CSV via Web Form -----------------------
 
